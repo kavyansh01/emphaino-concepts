@@ -24,10 +24,9 @@
   function receiptNode(p, fresh) {
     const r = el('article', { className: `receipt${fresh ? ' is-fresh' : ''}` });
     r.append(
-      el('p', { className: 'receipt__no num', textContent: `No. ${String(p.no).padStart(4, '0')}` }),
+      el('p', { className: 'receipt__top num' }, el('span', { textContent: `No. ${String(p.no).padStart(4, '0')}` }), el('span', { textContent: longDay(p.date) })),
       el('p', { className: 'receipt__amount num', textContent: money(p.amount) }),
-      el('p', { className: 'receipt__line', textContent: `Received from ${studentName(p.studentId)}` }),
-      el('p', { className: 'receipt__date num', textContent: longDay(p.date) }),
+      el('p', { className: 'receipt__line', textContent: `Received from ${studentName(p.studentId)}, with thanks` }),
     );
     return r;
   }
@@ -71,7 +70,9 @@
       const label = { owes: `Owes ${money(b.owes)}`, credit: `${money(b.owes)} in credit`, square: 'Paid up' }[state];
       return el('li', { className: 'ledger__row' },
         el('span', { className: 'ledger__who' }, el('strong', { textContent: b.student.name }), el('span', { textContent: b.student.subject })),
-        el('span', { className: `tag tag--${state} num`, textContent: label }),
+        state === 'owes'
+          ? el('span', { className: 'owes num' }, el('span', { textContent: 'Owes ' }), el('strong', { textContent: money(b.owes) }))
+          : el('span', { className: `tag tag--${state} num`, textContent: label }),
         b.owes > 0 ? el('button', { type: 'button', className: 'btn btn--small btn--quiet', textContent: 'Record', onclick: () => preparePay(b.student.id, b.owes) }) : el('span'));
     }));
 

@@ -26,8 +26,8 @@
       return { id: `l${i + 1}`, studentId, date, time, rate, status: date < todayIso ? 'done' : 'planned' };
     });
     const payments = [
-      { id: 'p1', no: 41, studentId: 's1', amount: 70, date: day(-6) },
       { id: 'p2', no: 42, studentId: 's2', amount: 40, date: day(-5) },
+      { id: 'p1', no: 41, studentId: 's1', amount: 70, date: day(-6) },
     ];
     return { students, lessons, payments, nextNo: 43 };
   }

@@ -1,5 +1,28 @@
 [
  {
+  "shape": "app screen",
+  "scope": "app",
+  "theme": "custom",
+  "axes": "light/grotesk-sans/carbon-blue",
+  "hero": "none",
+  "nav": "top bar with tabs",
+  "footer": "none",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "tutor/index.html",
+  "fingerprint": "tutor-desk",
+  "sections": [
+   "week-table",
+   "owes-register",
+   "receipts"
+  ],
+  "signature": "receipt torn off the stub",
+  "waived": [],
+  "prompt": "private tutor lessons and payments app",
+  "date": "2026-12-16",
+  "mode": "build"
+ },
+ {
   "shape": "Bento Grid",
   "theme": "dose",
   "axes": "light/grotesk-sans/chromatic-green",
