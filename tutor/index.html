@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor desk, lessons and payments for a private tutor (concept)</title>
+<meta name="description" content="A concept web app by Emphaino: a private tutor's week, students and payments, with numbered receipts. Demo data lives in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top__inner">
+    <p class="mark">Tutor desk</p>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#week" data-tab="week">This week</a>
+      <a href="#students" data-tab="students">Students</a>
+      <a href="#receipts" data-tab="receipts">Receipts</a>
+    </nav>
+    <button type="button" class="btn btn--quiet" data-reset>Reset demo</button>
+  </div>
+  <p class="concept">Concept app by Emphaino. The students are invented and everything you change stays in this browser.</p>
+</header>
+
+<main id="main" class="main">
+  <noscript><p class="notice">Tutor desk needs JavaScript to run.</p></noscript>
+  <p class="notice" data-storage-note hidden>This browser blocks saving, so changes last until you close the tab.</p>
+
+  <!-- This week -->
+  <section class="view" id="week" data-view="week" aria-labelledby="week-head">
+    <div class="split">
+      <div class="panel">
+        <div class="panel__head">
+          <h1 id="week-head">This week</h1>
+          <p class="panel__meta" data-week-range></p>
+        </div>
+        <p class="figures"><span>Taught this week <strong class="num" data-earned-week></strong></span><span>Lessons left <strong class="num" data-left-week></strong></span></p>
+        <div class="table-wrap">
+          <table class="grid">
+            <caption class="visually-hidden">Lessons this week</caption>
+            <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Student</th><th scope="col" class="num">Fee</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+            <tbody data-week-rows></tbody>
+          </table>
+        </div>
+        <p class="empty" data-week-empty hidden>No lessons this week yet. Add one below.</p>
+        <p class="undo" data-undo aria-live="polite"></p>
+
+        <form class="inline-form" data-add-lesson novalidate>
+          <p class="inline-form__title">Add a lesson</p>
+          <div class="inline-form__row">
+            <label>Student<select name="studentId" data-student-options required></select></label>
+            <label>Day<select name="date" data-day-options required></select></label>
+            <label>Time<input name="time" type="time" value="16:00" required step="900"></label>
+            <button class="btn" type="submit">Add lesson</button>
+          </div>
+          <p class="form-help" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="panel book" aria-labelledby="owes-head">
+        <div class="panel__head">
+          <h2 id="owes-head">Who owes what</h2>
+          <p class="panel__meta">Lessons marked done, less receipts</p>
+        </div>
+        <p class="total">Owed to you <strong class="num" data-owed-total></strong></p>
+        <ul class="ledger" data-owes-rows></ul>
+
+        <form class="pay" data-pay novalidate>
+          <p class="inline-form__title">Record a payment</p>
+          <div class="pay__row">
+            <label>From<select name="studentId" data-student-options required></select></label>
+            <label>Amount, £<input name="amount" type="number" inputmode="decimal" min="1" max="10000" step="0.01" required></label>
+          </div>
+          <button class="btn btn--primary" type="submit">Write the receipt</button>
+          <p class="form-help" aria-live="polite"></p>
+        </form>
+        <div class="stubs" data-latest-receipt aria-live="polite"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Students -->
+  <section class="view" id="students" data-view="students" aria-labelledby="students-head" hidden>
+    <div class="panel">
+      <div class="panel__head"><h1 id="students-head">Students</h1><p class="panel__meta" data-student-count></p></div>
+      <div class="table-wrap">
+        <table class="grid">
+          <caption class="visually-hidden">Students, rates and balances</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Subject</th><th scope="col" class="num">Hourly rate</th><th scope="col" class="num">Taught</th><th scope="col" class="num">Paid</th><th scope="col" class="num">Balance</th></tr></thead>
+          <tbody data-student-rows></tbody>
+        </table>
+      </div>
+      <form class="inline-form" data-add-student novalidate>
+        <p class="inline-form__title">Add a student</p>
+        <div class="inline-form__row">
+          <label>Name<input name="name" type="text" autocomplete="off" required></label>
+          <label>Subject<input name="subject" type="text" autocomplete="off" placeholder="GCSE Maths"></label>
+          <label>Rate, £ an hour<input name="rate" type="number" min="1" max="500" step="1" value="35" required></label>
+          <button class="btn" type="submit">Add student</button>
+        </div>
+        <p class="form-help" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Receipts -->
+  <section class="view" id="receipts" data-view="receipts" aria-labelledby="receipts-head" hidden>
+    <div class="panel">
+      <div class="panel__head"><h1 id="receipts-head">Receipts</h1><p class="panel__meta">Every payment, newest first</p></div>
+      <div class="stubs stubs--grid" data-receipts></div>
+      <p class="empty" data-receipts-empty hidden>No receipts yet. Record a payment on This week.</p>
+    </div>
+  </section>
+</main>
+
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

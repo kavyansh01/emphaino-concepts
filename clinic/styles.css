@@ -23,7 +23,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 92%, transparent); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .nav__inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-lg); min-height: 72px; }
 .wordmark { font: 700 1.35rem/1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; white-space: nowrap; }
-.ask-pill { justify-self: center; display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-lg); width: min(100%, 26rem); min-height: 44px; padding: 0 var(--space-xs) 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-muted); text-decoration: none; }
+.ask-pill { justify-self: center; display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-lg); width: min(100%, 26rem); min-height: 44px; padding: 0 var(--space-xs) 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-muted); text-decoration: none; transition: color var(--dur-micro) var(--ease-out); }
 .ask-pill kbd { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: var(--radius-input); background: var(--color-paper); font: 500 var(--text-sm)/1 var(--font-outlier); color: var(--color-ink-2); box-shadow: 0 0 0 1px var(--color-rule); }
 .ask-pill:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 

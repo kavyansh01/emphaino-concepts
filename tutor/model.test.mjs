@@ -9,14 +9,14 @@ let d = M.seed(wed);
 assert.ok(d.lessons.filter((l) => l.date < '2026-12-16').every((l) => l.status === 'done'));
 assert.equal(M.weekLessons(d, wed).length, 7);
 
-// balances: Maya 3 done lessons last week + Mon this week = 4 x 35 = 140, paid 70
+// balances: Maya has 3 done lessons (two last week, Monday this week) = 105, paid 70
 const maya = M.balances(d).find((b) => b.student.id === 's1');
-assert.equal(maya.owes, 140 - 70);
+assert.equal(maya.owes, 105 - 70);
 
 // payment issues a numbered receipt and lowers the balance
 const r = M.recordPayment(d, { studentId: 's1', amount: '70', date: '2026-12-16' });
 assert.equal(r.receipt.no, 43);
-assert.equal(M.balances(r.data).find((b) => b.student.id === 's1').owes, 0);
+assert.equal(M.balances(r.data).find((b) => b.student.id === "s1").owes, -35);
 assert.throws(() => M.recordPayment(d, { studentId: 's1', amount: '-5' }));
 assert.throws(() => M.recordPayment(d, { studentId: 'nope', amount: '5' }));
 

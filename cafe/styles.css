@@ -28,7 +28,7 @@
 .wordmark { font: 600 2rem/1 var(--font-display); white-space: nowrap; text-decoration: none; letter-spacing: var(--tracking-display); }
 .banner__note { font-size: var(--text-sm); color: var(--color-muted); justify-self: center; }
 .banner__nav { display: flex; align-items: center; gap: var(--space-lg); font-weight: 600; }
-.banner__nav a:not(.btn) { text-decoration: none; }
+.banner__nav a:not(.btn) { text-decoration: none; text-decoration-color: transparent; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
 
 .bar { display: none; }
 .js .bar { display: block; position: fixed; inset: 0 0 auto 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-ink); transform: translateY(-100%); opacity: 0; transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
