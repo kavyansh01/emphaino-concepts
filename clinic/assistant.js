@@ -8,7 +8,7 @@ const CLINIC = {
   address: '3 Ferngate Road, a minute from the bus stop, with four parking spaces behind the building',
 };
 
-const URGENT = /\b(pain|painful|hurts?|ache|aching|swell|swollen|swelling|bleed|bleeding|broken|broke|cracked|chipped|knocked|abscess|fever|infection|emergency|urgent|can'?t (sleep|eat|open))\b/i;
+const URGENT = /\b(pain\w*|hurt\w*|ache\w*|\w*ache|sore\w*|swell\w*|swollen|bleed\w*|blood|broken|broke|crack\w*|chip(ped)?|knocked|loose|lost (a |my )?(filling|crown|tooth)|(filling|crown) (fell|came) (out|off)|abscess|fever|infect\w*|emergency|urgent|throbb\w*|can'?t (sleep|eat|open))\b/i;
 
 const TOPICS = [
   { id: 'hours', test: /\b(open|opening|hours?|close|closing|saturday|sunday|weekend|when are you)\b/i,

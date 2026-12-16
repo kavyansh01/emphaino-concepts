@@ -2,6 +2,8 @@
  * hero: Counter · nav: search-led bar · footer: letter close · imagery: the product · signature: a late-night patient message turned into a pharmacy-style label for reception, live in the hero chat · dose: white
  * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: R, plastic panels, labels and stamps could pile up; kept plastic to the switcher and the inbox, the label to two places */
+/* Hallmark · waive 44c · the hero chat keeps its full six columns because it is the working assistant, so the ragged head leaves air before it · the assistant chat is the action on this clinic page */
+/* Hallmark · finish-review: subagent · 8 findings · 8 resolved (urgent words widened and tested) · gap: none */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -26,16 +28,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .ask-pill:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* hero: the assistant is the action */
-.hero { position: relative; isolation: isolate; overflow: clip; padding-block: var(--space-2xl); min-height: calc(100dvh - 72px); display: flex; align-items: center; }
+.hero { position: relative; isolation: isolate; overflow: clip; padding-block: var(--space-xl); min-height: calc(100dvh - 84px); display: flex; align-items: center; }
 .light { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .light span { position: absolute; top: -10%; width: 16%; height: 120%; background: var(--light); filter: blur(28px); opacity: 0.9; transform: skewX(-18deg); }
 .light span:nth-child(1) { left: 8%; } .light span:nth-child(2) { left: 26%; } .light span:nth-child(3) { left: 50%; width: 10%; } .light span:nth-child(4) { left: 66%; width: 12%; }
 .js .light span { animation: drift 90s var(--ease-in-out) infinite alternate; }
 .js .light.is-paused span { animation-play-state: paused; }
 @keyframes drift { to { transform: skewX(-18deg) translateX(14vw); } }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; width: 100%; }
-.hero h1 { font-size: calc(var(--text-display) * 1.1); max-width: 12ch; }
-.hero .lead { margin-top: var(--space-lg); max-width: 32ch; color: var(--color-ink-2); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; width: 100%; }
+.hero h1 { font-size: calc(var(--text-display) * 1.2); max-width: 12ch; }
+.hero .lead { margin-top: var(--space-lg); max-width: 36ch; color: var(--color-ink-2); }
 .concept { margin-top: var(--space-xl); max-width: 36ch; font-size: var(--text-sm); color: var(--color-muted); }
 
 .chat { display: flex; flex-direction: column; height: min(560px, 72dvh); min-height: 460px; border-radius: 28px; background: var(--color-paper); box-shadow: var(--shadow-lift), 0 0 0 1px var(--color-rule); overflow: hidden; }
@@ -43,7 +45,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .chat__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .chat__title { font-weight: 500; }
 .chat__status { font-size: var(--text-sm); color: var(--color-accent-deep); }
-.chat__log { flex: 1; margin: 0; padding: var(--space-lg); list-style: none; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-sm); overscroll-behavior: contain; }
+.chat__log { flex: 1; min-height: 0; margin: 0; padding: var(--space-lg); list-style: none; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-sm); overscroll-behavior: contain; }
 .msg { max-width: 82%; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); line-height: 1.45; }
 .msg--bot { align-self: flex-start; background: var(--color-paper-2); }
 .msg--me { align-self: flex-end; background: var(--color-ink); color: var(--color-paper); }
@@ -62,7 +64,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing:
 .chat__noscript { padding: var(--space-md) var(--space-lg); }
 
 /* the pharmacy label for reception */
-.label { position: relative; margin: 0; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-input); background: var(--light); font-family: var(--font-outlier); box-shadow: var(--shadow-card), 0 0 0 1px var(--color-rule); }
+.label { position: relative; margin: 0; padding: var(--space-md) calc(var(--space-lg) + 28px) var(--space-md) var(--space-lg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); border-radius: var(--radius-input); background: var(--light); font-family: var(--font-outlier); box-shadow: var(--shadow-card), 0 0 0 1px var(--color-rule); }
+.label::after { content: ""; position: absolute; top: var(--space-sm); bottom: var(--space-sm); right: 20px; border-right: var(--rule-hair) dashed var(--color-rule); }
 .label__body { border-bottom: var(--rule-hair) dashed var(--color-rule); padding-bottom: var(--space-sm); }
 .label__row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-3xs) 0; }
 .label__row span:first-child { color: var(--color-muted); }
@@ -143,6 +146,7 @@ figcaption { margin-top: var(--space-sm); font: 400 var(--text-sm)/1.4 var(--fon
   .chat { height: 560px; }
 }
 @media (max-width: 40rem) {
+  .chat__top { flex-direction: column; gap: var(--space-3xs); }
   .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .inbox { padding: var(--space-lg); }
   .inbox__list li { grid-template-columns: 3.5rem minmax(0, 1fr); }

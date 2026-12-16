@@ -1,5 +1,31 @@
 [
  {
+  "shape": "Bento Grid",
+  "theme": "dose",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "Counter",
+  "nav": "search-led bar",
+  "footer": "letter close",
+  "imagery": "the product",
+  "photos": [],
+  "entry": "clinic/index.html",
+  "fingerprint": "6882fa",
+  "sections": [
+   "hero-counter",
+   "switcher",
+   "before-after",
+   "rows",
+   "close-with-screen"
+  ],
+  "signature": "late message to reception label",
+  "waived": [
+   "44c"
+  ],
+  "prompt": "dental clinic AI enquiry assistant",
+  "date": "2026-12-16",
+  "mode": "build"
+ },
+ {
   "shape": "Feature Stack",
   "theme": "vellum",
   "axes": "light/blackletter/cool",

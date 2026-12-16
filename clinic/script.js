@@ -8,6 +8,7 @@ const input = form.querySelector('input');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state = { step: 'idle', enquiry: {} };
 let busy = false;
+log.scrollTop = log.scrollHeight;
 
 const add = (cls, node) => {
   const li = document.createElement('li');
@@ -15,6 +16,7 @@ const add = (cls, node) => {
   if (typeof node === 'string') li.textContent = node; else li.append(node);
   log.append(li);
   log.scrollTop = log.scrollHeight;
+  if (cls.includes('msg--card')) li.scrollIntoView({ block: 'nearest' });
   return li;
 };
 

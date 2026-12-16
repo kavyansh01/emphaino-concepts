@@ -6,6 +6,10 @@ const { reply } = globalThis.FerngateAssistant;
 assert.ok(reply('my tooth is in pain').urgent);
 assert.ok(reply('bad swelling', { step: 'name', enquiry: {} }).urgent);
 
+for (const w of ['toothache', 'sore gums, can I book a clean', 'it bleeds when I brush', 'my face swells', 'hurting since monday', 'a loose tooth', 'lost a filling', 'my crown came off', 'throbbing jaw']) assert.ok(reply(w).urgent, w);
+assert.ok(!reply('Book an appointment').urgent);
+assert.ok(!reply('Hygienist clean', { step: 'reason', enquiry: {} }).urgent);
+
 // admin answers
 assert.match(reply('what are your opening hours?').messages[0], /Monday to Friday/);
 assert.match(reply('is there parking').messages[0], /parking/);
