@@ -3,159 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ferngate Dental, ask us anything (concept)</title>
-<meta name="description" content="A concept by Emphaino: a dental clinic's website assistant that answers patients' questions at any hour and hands reception a clean appointment request.">
+<title>Ferngate Dental, calm modern dentistry on Ferngate Road (concept)</title>
+<meta name="description" content="A concept website by Emphaino for an invented dental practice: treatments, prices, opening hours and an assistant that answers patients at any hour.">
+<meta name="theme-color" content="#0e2b27">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <div class="container nav__inner">
-    <a class="wordmark" href="#top">Ferngate Dental</a>
-    <a class="ask-pill" href="#chat-input" data-focus-chat>Ask a question <kbd>/</kbd></a>
-    <a class="btn btn--primary" href="#chat-input" data-start-booking>Book</a>
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Ferngate Dental, back to top">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M13.5 12.5c2.6-1.6 4.6-.6 6.5-.6s3.9-1 6.5.6c2.5 1.6 2.3 5.3 1.4 8.3-.8 2.7-1.4 7.3-2.7 7.3-1.7 0-1.8-5.3-3.6-5.3h-3.2c-1.8 0-1.9 5.3-3.6 5.3-1.3 0-1.9-4.6-2.7-7.3-.9-3-1.1-6.7 1.4-8.3Z" fill="var(--mark-fill)"/></svg>
+      <span class="brand__name">Ferngate Dental</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#treatments">Treatments</a>
+      <a href="#assistant">Ask us</a>
+      <a href="#prices">Prices</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn--primary nav__cta" href="#chat" data-start-booking>Book a visit</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="visually-hidden">Menu</span><span class="nav__burger" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <a href="#treatments">Treatments</a>
+    <a href="#assistant">Ask us</a>
+    <a href="#prices">Prices</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn--primary" href="#chat" data-start-booking>Book a visit</a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero" id="top" aria-labelledby="hero-head">
-    <div class="light" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="container hero__grid">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__glow" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="wrap hero__grid">
       <div class="hero__text">
-        <h1 id="hero-head">Asked at midnight, booked by eight</h1>
-        <p class="lead">It answers admin questions and takes requests. Reception confirms by eight.</p>
+        <p class="badge" data-open-status>New patients welcome</p>
+        <h1 class="hero__title" id="hero-title" data-split>Calm, modern dentistry on Ferngate Road.</h1>
+        <p class="hero__lead reveal" style="--d: 500ms">Unhurried check-ups, honest prices and a team that explains everything. Questions at midnight? Our assistant answers, and reception confirms by eight.</p>
+        <div class="hero__actions reveal" style="--d: 650ms">
+          <a class="btn btn--primary btn--lg" href="#chat" data-start-booking>Book a check-up</a>
+          <a class="btn btn--soft btn--lg" href="#chat" data-focus-chat>Ask a question</a>
+        </div>
+        <ul class="hero__facts reveal" style="--d: 800ms">
+          <li>Evening appointments</li>
+          <li>Step-free access</li>
+          <li>Parking behind the building</li>
+        </ul>
       </div>
 
-      <div class="chat" aria-labelledby="chat-title">
-        <div class="chat__top">
-          <span class="chat__title" id="chat-title">Ferngate assistant</span>
-          <span class="chat__status">Concept by <a href="https://emphaino.com">Emphaino</a>, scripted demo</span>
-        </div>
-        <ol class="chat__log" data-log aria-live="polite" aria-label="Conversation">
-                    <li class="msg msg--me">can i come in for a clean, mornings better, sat ok too</li>
-          <li class="msg msg--bot">Yes. I took your name and number, and here is what reception reads at eight:</li>
-          <li class="msg msg--card"><div class="label"><div class="label__body"><p class="label__row"><span>For</span><span>Hygienist clean</span></p><p class="label__row"><span>When</span><span>Sat or weekday am</span></p><p class="label__row"><span>Name</span><span>Asha</span></p></div><p class="stamp">Ready 08:00 for reception</p></div></li>
-        </ol>
-        <div class="chips" data-chips role="group" aria-label="Suggested replies">
-          <button type="button" class="chip">Book an appointment</button>
-          <button type="button" class="chip">Opening hours</button>
-          <button type="button" class="chip">How much is a check-up?</button>
-        </div>
-        <form class="chat__form" data-chat-form>
-          <label class="visually-hidden" for="chat-input">Your message</label>
-          <input id="chat-input" name="message" type="text" autocomplete="off" placeholder="Type a question" maxlength="300">
-          <button class="btn btn--primary" type="submit">Send</button>
-        </form>
-        <noscript><p class="chat__noscript">The assistant needs JavaScript. Call us on 0117 496 0371.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <section class="handles" aria-labelledby="handles-head">
-    <div class="container">
-      <div class="head-split">
-        <h2 id="handles-head">Night questions, bookings, urgent calls</h2>
-        <p class="lead">Everything else goes to a person.</p>
-      </div>
-      <div class="switch" data-switch>
-        <div class="tabs" role="tablist" aria-label="What the assistant handles">
-          <button type="button" role="tab" id="t-q" aria-controls="p-q" aria-selected="true">Questions at night</button>
-          <button type="button" role="tab" id="t-b" aria-controls="p-b" aria-selected="false" tabindex="-1">A time that suits</button>
-          <button type="button" role="tab" id="t-u" aria-controls="p-u" aria-selected="false" tabindex="-1">Anything urgent</button>
-        </div>
-        <div class="panel plastic plastic--thu" role="tabpanel" id="p-q" aria-labelledby="t-q">
-          <div class="screen">
-            <p class="screen__time"><span class="mono">23:14</span></p>
-            <p class="msg msg--me">Do you open on Saturdays?</p>
-            <p class="msg msg--bot">Yes, 9:00 to 13:00. Closed Sunday.</p>
+      <div class="hero__chat reveal" style="--d: 350ms">
+        <div class="float float--a" aria-hidden="true"><span class="float__dot"></span>Next free: tomorrow 9:30</div>
+        <div class="float float--b" aria-hidden="true">Reception confirms by 8:00</div>
+        <div class="chat" id="chat" aria-labelledby="chat-title">
+          <div class="chat__top">
+            <span class="chat__avatar" aria-hidden="true">F</span>
+            <span><span class="chat__title" id="chat-title">Ferngate assistant</span><span class="chat__status">Replies straight away</span></span>
           </div>
-          <p class="panel__line">Answers the questions reception hears forty times a week, even after the phones close.</p>
-        </div>
-        <div class="panel plastic plastic--fri" role="tabpanel" id="p-b" aria-labelledby="t-b" hidden>
-          <div class="screen">
-            <p class="screen__time"><span class="mono">07:52</span></p>
-            <p class="msg msg--bot">When suits you best?</p>
-            <p class="msg msg--me">Saturday morning</p>
+          <ol class="chat__log" data-log aria-live="polite" aria-label="Conversation">
+            <li class="msg msg--bot">Hi! I can help with opening hours, prices, directions and booking an appointment.</li>
+            <li class="msg msg--me">is there parking? coming by car on saturday</li>
+            <li class="msg msg--bot">Yes, four spaces behind the building on 3 Ferngate Road. On Saturday we’re open 9:00 to 13:00.</li>
+          </ol>
+          <div class="chips" data-chips role="group" aria-label="Suggested replies">
+            <button type="button" class="chip">Book an appointment</button>
+            <button type="button" class="chip">Opening hours</button>
+            <button type="button" class="chip">How much is a check-up?</button>
           </div>
-          <p class="panel__line">Asks the four things reception needs, in plain words, and nothing more.</p>
-        </div>
-        <div class="panel plastic plastic--sat" role="tabpanel" id="p-u" aria-labelledby="t-u" hidden>
-          <div class="screen">
-            <p class="screen__time"><span class="mono">21:40</span></p>
-            <p class="msg msg--me">my tooth is really painful</p>
-            <p class="msg msg--bot">That needs a person. Please call 0117 496 0371, or NHS 111 out of hours.</p>
-          </div>
-          <p class="panel__line">Never gives dental advice. Pain, swelling or bleeding always gets a phone number.</p>
+          <form class="chat__form" data-chat-form>
+            <label class="visually-hidden" for="chat-input">Your message</label>
+            <input id="chat-input" name="message" type="text" autocomplete="off" placeholder="Ask anything about your visit" maxlength="300">
+            <button class="chat__send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </form>
+          <p class="chat__note">Concept by <a href="https://emphaino.com">Emphaino</a>. A scripted demo: nothing you type leaves this page.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="before-after" aria-labelledby="ba-head">
-    <div class="container">
-      <h2 id="ba-head">From a late message to a tidy note</h2>
-      <div class="ba__grid">
-        <figure class="ba__before">
-          <blockquote>hi is it possible to come in for a clean sometime, mornings better, sat ok too, its asha, number is 07700 900123 thanks</blockquote>
-          <figcaption>What a patient types at 23:00</figcaption>
-        </figure>
-        <figure class="label" aria-label="Appointment request for reception">
-          <div class="label__body">
-            <p class="label__row"><span>For</span><span>Hygienist clean</span></p>
-            <p class="label__row"><span>When</span><span>Sat or weekday am</span></p>
-            <p class="label__row"><span>Name</span><span>Asha</span></p>
-            <p class="label__row"><span>Call</span><span>07700 900123</span></p>
-          </div>
-          <p class="stamp">Ready 08:00<br>for reception</p>
-          <figcaption>What reception reads at eight</figcaption>
-        </figure>
+  <section class="treatments" id="treatments" aria-labelledby="treat-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker reveal">Treatments</p>
+          <h2 class="display reveal" id="treat-title">Everything your smile needs, <span class="hl">under one roof.</span></h2>
+        </div>
+        <p class="body-lg reveal">From a first check-up to a full smile makeover, we plan each visit with you and give you the price before we start.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="limits" aria-labelledby="limits-head">
-    <div class="container limits__grid">
-      <h2 id="limits-head">What it never does</h2>
-      <ul class="rows">
-        <li><strong>Diagnose</strong><span>It answers admin questions only.</span></li>
-        <li><strong>Book on its own</strong><span>Reception confirms every time.</span></li>
-        <li><strong>Keep your details</strong><span>The request goes to the clinic, nowhere else.</span></li>
+      <ul class="cards">
+        <li class="card reveal"><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8"/><path d="M20 20l6 6"/></svg></span><h3>Check-ups</h3><p>A thorough look, an x-ray when you need one, and a plain-English plan.</p><span class="card__price">from £45</span></li>
+        <li class="card reveal" style="--d: 80ms"><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 25l10-10M17 9l6 6M15 11l6 6M21 5l6 6-4 4-6-6z"/></svg></span><h3>Hygiene</h3><p>A gentle scale and polish with tips that actually fit your routine.</p><span class="card__price">from £60</span></li>
+        <li class="card reveal" style="--d: 160ms"><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4l2.5 7.5L26 14l-7.5 2.5L16 24l-2.5-7.5L6 14l7.5-2.5z"/></svg></span><h3>Whitening</h3><p>Custom trays and a shade you choose, checked at every step.</p><span class="card__price">from £320</span></li>
+        <li class="card reveal" style="--d: 240ms"><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 7c3-2 5-1 6-1s3-1 6 1c3 2 2 7 1 10-1 4-2 9-4 9s-2-6-3-6-1 6-3 6-3-5-4-9c-1-3-2-8 1-10z"/></svg></span><h3>Fillings</h3><p>Tooth-coloured fillings that match, done in a single visit.</p><span class="card__price">from £95</span></li>
+        <li class="card reveal" style="--d: 320ms"><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 13h16l-2 13H10z"/><path d="M8 13l3-6h10l3 6"/></svg></span><h3>Crowns</h3><p>Strong, natural-looking crowns, fitted with care.</p><span class="card__price">from £550</span></li>
+        <li class="card card--urgent reveal" style="--d: 400ms"><span class="card__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 10v7M16 21v.5"/></svg></span><h3>Urgent care</h3><p>In pain? Call us first thing and we keep slots free every day.</p><a class="card__link" href="tel:01174960371">Call 0117 496 0371</a></li>
       </ul>
     </div>
   </section>
 
-  <section class="close" aria-labelledby="close-head">
-    <div class="container close__grid">
+  <section class="assistant" id="assistant" aria-labelledby="ai-title">
+    <div class="wrap assistant__grid">
       <div>
-        <h2 id="close-head">Tonight’s requests, ready by eight</h2>
-        <p class="lead">Try it: ask about parking, or book a clean.</p>
-        <a class="btn btn--primary close__btn" href="#chat-input" data-focus-chat>Ask the assistant</a>
+        <p class="kicker kicker--light reveal">Our assistant</p>
+        <h2 class="display reveal" id="ai-title">Asked at midnight, <span class="hl hl--light">booked by eight.</span></h2>
+        <ol class="steps">
+          <li class="reveal"><span>1</span><div><h3>Ask in your own words</h3><p>Hours, prices, parking, or a time that suits you.</p></div></li>
+          <li class="reveal" style="--d: 120ms"><span>2</span><div><h3>It sorts the details</h3><p>What it’s for, when suits, your name and number.</p></div></li>
+          <li class="reveal" style="--d: 240ms"><span>3</span><div><h3>Reception confirms</h3><p>A real person calls you back the next morning.</p></div></li>
+        </ol>
+        <p class="assistant__safety reveal">It never gives dental advice. Pain, swelling or bleeding always gets a phone number straight away.</p>
       </div>
-      <div class="inbox plastic plastic--wed">
-        <p class="inbox__head">Reception, Thursday morning</p>
-        <ul class="inbox__list">
-          <li><span class="mono">22:07</span><span>Check-up, weekday pm</span><span class="tag">New patient</span></li>
-          <li><span class="mono">23:14</span><span>Hygienist clean, Sat am</span><span class="tag">Returning</span></li>
-          <li><span class="mono">06:31</span><span>Move Tuesday’s visit</span><span class="tag">Change</span></li>
+      <div class="transform reveal" data-transform aria-label="Example: a late message becomes a tidy note for reception">
+        <div class="transform__msg"><p class="transform__time">23:14</p><p>hi is it possible to come in for a clean sometime, mornings better, sat ok too, its asha, number is 07700 900123 thanks</p></div>
+        <div class="transform__arrow" aria-hidden="true"><svg viewBox="0 0 24 60"><path d="M12 2v52M4 46l8 10 8-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="note-card">
+          <p class="note-card__head">Request for reception <span>08:00</span></p>
+          <dl>
+            <div><dt>For</dt><dd>Hygienist clean</dd></div>
+            <div><dt>When</dt><dd>Sat or weekday morning</dd></div>
+            <div><dt>Name</dt><dd>Asha</dd></div>
+            <div><dt>Call</dt><dd>07700 900123</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice" aria-labelledby="practice-title">
+    <div class="wrap practice__grid">
+      <figure class="practice__photo reveal"><img data-parallax="-0.06" src="images/interior-900.jpg" srcset="images/interior-900.jpg 900w, images/interior-1600.jpg 1600w" sizes="(min-width: 64rem) 50vw, 100vw" width="900" height="675" loading="lazy" alt="A bright room with warm timber walls and small high windows"></figure>
+      <div>
+        <p class="kicker reveal">The practice</p>
+        <h2 class="display reveal" id="practice-title">A quiet room and <span class="hl">time to talk.</span></h2>
+        <ul class="ticks reveal">
+          <li>Thirty-minute check-ups, never rushed</li>
+          <li>Prices agreed before any treatment</li>
+          <li>Headphones and a pause button for nervous patients</li>
+          <li>Early and evening slots on weekdays</li>
         </ul>
-        <p class="inbox__note">Sample requests, invented for this concept.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prices" id="prices" aria-labelledby="prices-title">
+    <div class="wrap prices__wrap">
+      <p class="kicker reveal">Prices</p>
+      <h2 class="display reveal" id="prices-title">Clear prices, <span class="hl">no surprises.</span></h2>
+      <div class="tabs reveal" role="tablist" aria-label="Price list" data-tabs>
+        <button type="button" role="tab" id="t-routine" aria-controls="p-routine" aria-selected="true">Routine care</button>
+        <button type="button" role="tab" id="t-treat" aria-controls="p-treat" aria-selected="false" tabindex="-1">Treatment</button>
+        <button type="button" role="tab" id="t-cos" aria-controls="p-cos" aria-selected="false" tabindex="-1">Cosmetic</button>
+        <span class="tabs__ink" aria-hidden="true"></span>
+      </div>
+      <div class="panel" role="tabpanel" id="p-routine" aria-labelledby="t-routine">
+        <ul class="price-list">
+          <li><span>New patient check-up<small>Includes x-rays if needed</small></span><strong>£65</strong></li>
+          <li><span>Routine check-up</span><strong>£45</strong></li>
+          <li><span>Hygienist visit<small>30 minutes</small></span><strong>£60</strong></li>
+          <li><span>Children under 16 with a parent registered</span><strong>Free</strong></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-treat" aria-labelledby="t-treat" hidden>
+        <ul class="price-list">
+          <li><span>White filling</span><strong>from £95</strong></li>
+          <li><span>Root canal treatment<small>Front tooth</small></span><strong>from £380</strong></li>
+          <li><span>Crown</span><strong>from £550</strong></li>
+          <li><span>Urgent appointment</span><strong>£70</strong></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="p-cos" aria-labelledby="t-cos" hidden>
+        <ul class="price-list">
+          <li><span>Home whitening<small>Custom trays included</small></span><strong>£320</strong></li>
+          <li><span>Composite bonding<small>Per tooth</small></span><strong>from £180</strong></li>
+          <li><span>Smile consultation</span><strong>£40</strong></li>
+        </ul>
+      </div>
+      <p class="note">Concept price list: the figures are examples.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit__grid">
+      <div>
+        <p class="kicker reveal">Visit</p>
+        <h2 class="display reveal" id="visit-title">3 Ferngate Road, <span class="hl">a minute from the bus stop.</span></h2>
+        <table class="hours reveal" data-hours>
+          <caption class="visually-hidden">Opening hours</caption>
+          <tbody>
+            <tr data-days="1,2,3,4,5"><th scope="row">Monday to Friday</th><td>8:00 to 18:00</td></tr>
+            <tr data-days="6"><th scope="row">Saturday</th><td>9:00 to 13:00</td></tr>
+            <tr data-days="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <p class="visit__call reveal">Call <a href="tel:01174960371">0117 496 0371</a>, or ask the assistant any time.</p>
+      </div>
+      <figure class="map reveal" aria-label="Street map: Ferngate Dental is on Ferngate Road beside the bus stop, with parking behind">
+        <svg viewBox="0 0 520 420" aria-hidden="true">
+          <rect width="520" height="420" rx="28" fill="var(--mint-2)"/>
+          <g stroke="#fff" stroke-width="20" stroke-linecap="round" fill="none"><path d="M-20 150 H560"/><path d="M300 -20 V440"/><path d="M-20 330 C140 300 300 360 560 320"/></g>
+          <rect x="330" y="180" width="120" height="80" rx="12" fill="var(--mint)"/>
+          <text x="390" y="226" text-anchor="middle" fill="var(--ink-2)" font-size="14" font-family="Plus Jakarta Sans, sans-serif">Parking</text>
+          <circle cx="210" cy="150" r="13" fill="var(--ink)"/><text x="210" y="155" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">B</text>
+          <text x="30" y="134" fill="var(--ink-3)" font-size="14" font-family="Plus Jakarta Sans, sans-serif">Ferngate Road</text>
+          <g class="map__pin"><circle cx="300" cy="150" r="32" fill="var(--green)" opacity=".18"/><path d="M300 104c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23Z" fill="var(--green)"/><circle cx="300" cy="127" r="8" fill="#fff"/></g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap cta__inner reveal">
+      <h2 id="cta-title">Ready when you are.</h2>
+      <p>Book your first check-up in under a minute, at any hour.</p>
+      <div class="cta__actions">
+        <a class="btn btn--light btn--lg" href="#chat" data-start-booking>Book a check-up</a>
+        <a class="btn btn--outline-light btn--lg" href="tel:01174960371">Call 0117 496 0371</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="letter">
-  <div class="container letter__inner">
-    <p class="letter__body">Anything it can’t answer, we can.</p>
-    <p class="letter__sign">Reception, Ferngate Dental<br>3 Ferngate Road<br><span class="mono">0117 496 0371</span>, weekdays 8:00 to 18:00, Saturday 9:00 to 13:00</p>
-    <p class="letter__meta">Concept project by <a href="https://emphaino.com">Emphaino</a>. Ferngate Dental is invented; the clinic’s numbers are reserved drama numbers (NHS 111 and 999 are real) and no message leaves this page.</p>
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__brand">Ferngate Dental</p>
+      <p>3 Ferngate Road<br>Mon to Fri 8:00 to 18:00, Sat 9:00 to 13:00</p>
+    </div>
+    <nav aria-label="Footer"><a href="#treatments">Treatments</a><a href="#prices">Prices</a><a href="#visit">Visit</a><a href="#chat" data-focus-chat>Ask a question</a></nav>
+  </div>
+  <div class="wrap footer__legal">
+    <p>Concept project by <a href="https://emphaino.com">Emphaino</a>. Ferngate Dental is invented; its phone number is a reserved drama number (NHS 111 and 999 are real) and no message leaves this page.</p>
+    <p class="credits">Photographs (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Brettsperrholzkonstruktion.jpg">RoterRolf</a> (CC0).</p>
   </div>
 </footer>
+
+<a class="launcher" href="#chat" data-focus-chat data-launcher aria-label="Ask the Ferngate assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Ask us</span></a>
 
 <script src="assistant.js"></script>
 <script src="script.js"></script>

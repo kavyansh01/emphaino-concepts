@@ -3,120 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tutor desk, lessons and payments for a private tutor (concept)</title>
-<meta name="description" content="A concept web app by Emphaino: a private tutor's week, students and payments, with numbered receipts. Demo data lives in your browser.">
-<link rel="stylesheet" href="fonts/fonts.css">
+<title>Tutor desk, lessons and payments for private tutors (concept)</title>
+<meta name="description" content="A concept product by Emphaino: Tutor desk keeps a private tutor's week, balances and receipts in one place. Try the working demo app.">
+<meta name="theme-color" content="#0b1430">
+<link rel="stylesheet" href="fonts-landing/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="top__inner">
-    <p class="mark">Tutor desk</p>
-    <nav class="tabs" aria-label="Sections">
-      <a href="#week" data-tab="week">This week</a>
-      <a href="#students" data-tab="students">Students</a>
-      <a href="#receipts" data-tab="receipts">Receipts</a>
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Tutor desk, back to top">
+      <svg class="brand__mark" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--blue)"/><path d="M10 12h16M10 18h10M10 24h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="25.5" cy="24" r="3.5" fill="var(--sun)"/></svg>
+      <span>Tutor desk</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <button type="button" class="btn btn--quiet" data-reset>Reset demo</button>
+    <a class="btn btn--blue nav__cta" href="app.html">Open the app</a>
   </div>
-  <p class="concept">Concept app by <a href="https://emphaino.com">Emphaino</a>. The students are invented and everything you change stays in this browser.</p>
 </header>
 
-<main id="main" class="main">
-  <noscript><p class="notice">Tutor desk needs JavaScript to run.</p></noscript>
-  <p class="notice" data-storage-note hidden>This browser blocks saving, so changes last until you close the tab.</p>
+<main id="main">
 
-  <!-- This week -->
-  <section class="view" id="week" data-view="week" aria-labelledby="week-head">
-    <div class="split">
-      <div class="panel">
-        <div class="panel__head">
-          <h1 id="week-head">This week</h1>
-          <p class="panel__meta" data-week-range></p>
-        </div>
-        <p class="figures"><span>Taught this week <strong class="num" data-earned-week></strong></span><span>Lessons left <strong class="num" data-left-week></strong></span></p>
-        <div class="table-wrap">
-          <table class="grid">
-            <caption class="visually-hidden">Lessons this week</caption>
-            <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Student</th><th scope="col" class="num">Fee</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
-            <tbody data-week-rows></tbody>
-          </table>
-        </div>
-        <p class="empty" data-week-empty hidden>No lessons this week yet. Add one below.</p>
-        <p class="undo" data-undo aria-live="polite"></p>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="wrap hero__text">
+      <p class="pill reveal">For private tutors <span>Concept by <a href="https://emphaino.com">Emphaino</a></span></p>
+      <h1 class="hero__title" id="hero-title" data-split>Know who’s paid. Skip the spreadsheet.</h1>
+      <p class="hero__lead reveal" style="--d: 450ms">Tutor desk keeps your week of lessons, who owes what and every receipt in one calm screen. Mark a lesson done, record a payment, done.</p>
+      <div class="hero__actions reveal" style="--d: 600ms">
+        <a class="btn btn--blue btn--lg" href="app.html">Try the live app</a>
+        <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
+      </div>
+      <p class="hero__small reveal" style="--d: 700ms">No sign-up. Demo data lives in your browser.</p>
+    </div>
+    <div class="wrap stage">
+      <div class="stage__frame" data-tilt>
+        <img src="images/app-full.jpg" width="1800" height="1209" alt="The Tutor desk app: this week's lessons beside the register of who owes what" fetchpriority="high">
+      </div>
+      <div class="floater floater--receipt" aria-hidden="true">
+        <p class="floater__no">No. 0043</p>
+        <p class="floater__amt">£70</p>
+        <p>Received from Maya Patel</p>
+      </div>
+      <div class="floater floater--owes" aria-hidden="true"><span class="dot"></span>Lesson marked done <strong>+£35</strong></div>
+    </div>
+  </section>
 
-        <form class="inline-form" data-add-lesson novalidate>
-          <p class="inline-form__title">Add a lesson</p>
-          <div class="inline-form__row">
-            <label>Student<select name="studentId" data-student-options required></select></label>
-            <label>Day<select name="date" data-day-options required></select></label>
-            <label>Time<input name="time" type="time" value="16:00" required step="900"></label>
-            <button class="btn" type="submit">Add lesson</button>
-          </div>
-          <p class="form-help" aria-live="polite"></p>
-        </form>
+  <div class="subjects" aria-hidden="true">
+    <div class="subjects__track">
+      <span>GCSE Maths</span><span>A-level Physics</span><span>Year 6 English</span><span>Piano</span><span>Spanish</span><span>Chemistry</span><span>11+ prep</span><span>Guitar</span>
+      <span>GCSE Maths</span><span>A-level Physics</span><span>Year 6 English</span><span>Piano</span><span>Spanish</span><span>Chemistry</span><span>11+ prep</span><span>Guitar</span>
+    </div>
+  </div>
+
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Features</p>
+        <h2 class="display" id="features-title">Three screens. <span class="mark">That’s the whole job.</span></h2>
       </div>
 
-      <aside class="panel book" aria-labelledby="owes-head">
-        <div class="panel__head">
-          <h2 id="owes-head">Who owes what</h2>
-          <p class="panel__meta">Lessons marked done, less receipts</p>
+      <article class="feature">
+        <div class="feature__text">
+          <p class="feature__num reveal">01</p>
+          <h3 class="reveal">This week, at a glance</h3>
+          <p class="reveal">Every lesson in one ruled table. Mark it done after the lesson, cancel with one tap, and undo if you slip.</p>
+          <ul class="checks reveal"><li>Today highlighted</li><li>Undo on every change</li><li>Add a lesson in seconds</li></ul>
         </div>
-        <p class="total">Owed to you <strong class="num" data-owed-total></strong></p>
-        <ul class="ledger" data-owes-rows></ul>
+        <figure class="feature__shot reveal"><img src="images/app-week.jpg" width="1200" height="1103" loading="lazy" alt="This week's lessons with Mark done and Cancel buttons"></figure>
+      </article>
 
-        <form class="pay" data-pay novalidate>
-          <p class="inline-form__title">Record a payment</p>
-          <div class="pay__row">
-            <label>From<select name="studentId" data-student-options required></select></label>
-            <label>Amount, £<input name="amount" type="number" inputmode="decimal" min="1" max="10000" step="0.01" required></label>
-          </div>
-          <button class="btn btn--primary" type="submit">Write the receipt</button>
-          <p class="form-help" aria-live="polite"></p>
-        </form>
-        <p class="stubs__label">Latest receipts</p>
-        <div class="stubs" data-latest-receipt aria-live="polite"></div>
-      </aside>
+      <article class="feature feature--flip">
+        <div class="feature__text">
+          <p class="feature__num reveal">02</p>
+          <h3 class="reveal">Who owes what, worked out for you</h3>
+          <p class="reveal">Balances come from lessons marked done, less what has been paid. No formulas, no guesswork, and never a scary red number.</p>
+          <ul class="checks reveal"><li>Total owed to you, live</li><li>Credit shown when someone overpays</li><li>Record a payment from any row</li></ul>
+        </div>
+        <figure class="feature__shot feature__shot--tall reveal"><img src="images/app-owes.jpg" width="700" height="1457" loading="lazy" alt="The register of balances with a Record a payment form"></figure>
+      </article>
+
+      <article class="feature">
+        <div class="feature__text">
+          <p class="feature__num reveal">03</p>
+          <h3 class="reveal">Numbered receipts, every time</h3>
+          <p class="reveal">Each payment writes a receipt with its own number, date and name, ready to send to a parent.</p>
+          <ul class="checks reveal"><li>Numbered in order</li><li>Newest first</li><li>Kept with the student</li></ul>
+        </div>
+        <figure class="stack reveal" aria-label="Three numbered receipts">
+          <div class="rcpt rcpt--3"><p class="rcpt__top"><span>No. 0041</span><span>8 Dec</span></p><p class="rcpt__amt">£70</p><p>Received from Maya Patel, with thanks</p></div>
+          <div class="rcpt rcpt--2"><p class="rcpt__top"><span>No. 0042</span><span>9 Dec</span></p><p class="rcpt__amt">£40</p><p>Received from Leo Okafor, with thanks</p></div>
+          <div class="rcpt rcpt--1"><p class="rcpt__top"><span>No. 0043</span><span>17 Dec</span></p><p class="rcpt__amt">£60</p><p>Received from Sofia Marin, with thanks</p></div>
+        </figure>
+      </article>
     </div>
   </section>
 
-  <!-- Students -->
-  <section class="view" id="students" data-view="students" aria-labelledby="students-head" hidden>
-    <div class="panel">
-      <div class="panel__head"><h1 id="students-head">Students</h1><p class="panel__meta" data-student-count></p></div>
-      <div class="table-wrap">
-        <table class="grid">
-          <caption class="visually-hidden">Students, rates and balances</caption>
-          <thead><tr><th scope="col">Name</th><th scope="col">Subject</th><th scope="col" class="num">Hourly rate</th><th scope="col" class="num">Taught</th><th scope="col" class="num">Paid</th><th scope="col" class="num">Balance</th></tr></thead>
-          <tbody data-student-rows></tbody>
-        </table>
+  <section class="try" aria-labelledby="try-title">
+    <div class="wrap try__grid">
+      <div>
+        <p class="kicker kicker--light reveal">Try it here</p>
+        <h2 class="display reveal" id="try-title">Tap a lesson. <span class="mark mark--light">Watch the money add up.</span></h2>
+        <p class="body-lg reveal">This is the idea in miniature. The full app has your whole week, students and receipts.</p>
+        <a class="btn btn--sun btn--lg reveal" href="app.html">Open the full app</a>
       </div>
-      <form class="inline-form" data-add-student novalidate>
-        <p class="inline-form__title">Add a student</p>
-        <div class="inline-form__row">
-          <label>Name<input name="name" type="text" autocomplete="off" required></label>
-          <label>Subject<input name="subject" type="text" autocomplete="off" placeholder="GCSE Maths"></label>
-          <label>Rate, £ an hour<input name="rate" type="number" min="1" max="500" step="1" value="35" required></label>
-          <button class="btn" type="submit">Add student</button>
-        </div>
-        <p class="form-help" aria-live="polite"></p>
-      </form>
+      <div class="mini reveal" data-mini>
+        <div class="mini__total"><span>Owed to you</span><strong data-total aria-live="polite">£0</strong></div>
+        <ul class="mini__list">
+          <li><span><strong>Maya Patel</strong><small>Mon 16:00, GCSE Maths</small></span><button type="button" class="mini__btn" data-fee="35" aria-pressed="false">Mark done</button></li>
+          <li><span><strong>Leo Okafor</strong><small>Mon 17:30, A-level Physics</small></span><button type="button" class="mini__btn" data-fee="40" aria-pressed="false">Mark done</button></li>
+          <li><span><strong>Sofia Marin</strong><small>Tue 16:30, Year 6 English</small></span><button type="button" class="mini__btn" data-fee="30" aria-pressed="false">Mark done</button></li>
+        </ul>
+        <button type="button" class="mini__pay" data-pay disabled>Record the payment</button>
+        <div class="mini__receipt" data-receipt hidden><p class="floater__no">No. 0043</p><p class="floater__amt" data-receipt-amt>£0</p><p>Received with thanks. Demo only.</p></div>
+      </div>
     </div>
   </section>
 
-  <!-- Receipts -->
-  <section class="view" id="receipts" data-view="receipts" aria-labelledby="receipts-head" hidden>
-    <div class="panel">
-      <div class="panel__head"><h1 id="receipts-head">Receipts</h1><p class="panel__meta">Every payment, newest first</p></div>
-      <div class="stubs stubs--grid" data-receipts></div>
-      <p class="empty" data-receipts-empty hidden>No receipts yet. Record a payment on This week.</p>
+  <section class="how" id="how" aria-labelledby="how-title">
+    <div class="wrap how__grid">
+      <figure class="how__photo reveal"><img data-parallax="-0.06" src="images/desk-900.jpg" srcset="images/desk-900.jpg 900w, images/desk-1600.jpg 1600w" sizes="(min-width: 64rem) 45vw, 100vw" width="900" height="601" loading="lazy" alt="A hand holding a phone over an open notebook and a laptop on a home desk"></figure>
+      <div>
+        <p class="kicker reveal">How it works</p>
+        <h2 class="display reveal" id="how-title">Five minutes on Sunday. <span class="mark">That’s it.</span></h2>
+        <ol class="how__steps">
+          <li class="reveal"><span>1</span><div><h3>Add your students</h3><p>Name, subject and hourly rate.</p></div></li>
+          <li class="reveal" style="--d: 100ms"><span>2</span><div><h3>Mark lessons done</h3><p>Straight after each lesson, on your phone.</p></div></li>
+          <li class="reveal" style="--d: 200ms"><span>3</span><div><h3>Record payments</h3><p>Receipts write themselves, balances update.</p></div></li>
+        </ol>
+      </div>
     </div>
   </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__wrap">
+      <p class="kicker reveal">FAQ</p>
+      <h2 class="display reveal" id="faq-title">Questions, answered.</h2>
+      <div class="faq__list">
+        <details class="reveal"><summary>Is this a real product?</summary><p>Tutor desk is a concept made by Emphaino to show how we build web apps. The demo works fully, but it isn’t for sale.</p></details>
+        <details class="reveal"><summary>Where is my data kept?</summary><p>In the demo, only in your own browser. Nothing is sent anywhere, and Reset demo puts it back as it started.</p></details>
+        <details class="reveal"><summary>Does it work on a phone?</summary><p>Yes. On a small screen the balances come first and each lesson stacks neatly, so marking a lesson done takes one tap.</p></details>
+        <details class="reveal"><summary>What would a client version add?</summary><p>Sign-in, a real database, emailed receipts, payment links and reminders for unpaid lessons.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta__inner reveal">
+        <h2 id="cta-title">See your week in one screen.</h2>
+        <p>Open the working demo and click everything. Nothing breaks.</p>
+        <a class="btn btn--sun btn--lg" href="app.html">Open Tutor desk</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<script src="model.js"></script>
-<script src="app.js"></script>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="footer__brand">Tutor desk</p>
+    <p>Concept product by <a href="https://emphaino.com">Emphaino</a>. The students in the demo are invented and nothing leaves your browser.</p>
+    <p class="credits">Photograph: <a href="https://commons.wikimedia.org/wiki/File:Young_businesswoman_holding_her_smartphone_in_the_home_office.jpg">Shixart1985</a> (CC BY 2.0, Wikimedia Commons).</p>
+  </div>
+</footer>
+
+<script src="landing.js"></script>
 </body>
 </html>

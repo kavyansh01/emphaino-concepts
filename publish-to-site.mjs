@@ -1,7 +1,7 @@
 // Copies the three concept projects into the Emphaino site's public/work/<name>/ folder.
 // The site serves /work/<name> without a trailing slash, so relative links in each
 // index.html are rewritten to absolute /work/<name>/... paths. Run: node publish-to-site.mjs
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,10 +25,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
     cpSync(join(here, name), out, { recursive: true, filter: keep });
-    const index = join(out, 'index.html');
-    // The site has no /favicon.ico; point the demo at the site's icon so browsers don't request one.
-    const html = absolutise(readFileSync(index, 'utf8'), `/work/${name}/`).replace('</head>', '<link rel="icon" href="/icon.svg" type="image/svg+xml">\n</head>');
-    writeFileSync(index, html);
+    // The site has no /favicon.ico; point every demo page at the site's icon so browsers don't request one.
+    // Only index.html is served without a trailing slash, so only it needs absolute paths.
+    for (const file of readdirSync(out).filter((f) => f.endsWith('.html'))) {
+      const path = join(out, file);
+      let html = readFileSync(path, 'utf8');
+      if (file === 'index.html') html = absolutise(html, `/work/${name}/`);
+      writeFileSync(path, html.replace('</head>', '<link rel="icon" href="/icon.svg" type="image/svg+xml">\n</head>'));
+    }
     console.log(`copied ${name} -> ${out}`);
   }
 }
