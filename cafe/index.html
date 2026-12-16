@@ -4,230 +4,289 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quill &amp; Crumb, bakery and café on Marlow Lane (concept)</title>
-<meta name="description" content="A concept website by Emphaino for an invented bakery and café: today's bake board, the menu, opening hours and table booking.">
+<meta name="description" content="A concept website by Emphaino for an invented neighbourhood bakery and café: today's bakes, the menu, opening hours and table booking.">
+<meta name="theme-color" content="#1c120d">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="banner" id="top">
-  <div class="container banner__inner">
-    <a class="wordmark" href="#top">Quill &amp; Crumb</a>
-    <p class="banner__note">Concept project by <a href="https://emphaino.com">Emphaino</a>, not a real café.</p>
-    <nav class="banner__nav" aria-label="Main">
+<header class="nav" data-nav>
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="Quill and Crumb, back to top">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 25c4-1 8-5 11-10 1.5-2.5 2.5-4.5 4-6-.2 3-1.2 6.4-3.2 9.6C21 23 17 26.4 12 25Z" fill="currentColor"/><path d="M12 25l-1.6 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span class="brand__name">Quill &amp; Crumb</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#bakes">Today</a>
       <a href="#menu">Menu</a>
-      <a href="#visit">Hours</a>
-      <a class="btn btn--primary" href="#book">Book a table</a>
+      <a href="#story">Our bakery</a>
+      <a href="#visit">Visit</a>
     </nav>
+    <a class="btn btn--accent nav__cta" href="#book">Book a table</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span class="visually-hidden">Menu</span><span class="nav__burger" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <a href="#bakes">Today's bakes</a>
+    <a href="#menu">Menu</a>
+    <a href="#story">Our bakery</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn--accent" href="#book">Book a table</a>
   </div>
 </header>
 
-<div class="bar" data-bar aria-hidden="true">
-  <div class="container bar__inner">
-    <a class="bar__mark" href="#top" tabindex="-1">Quill &amp; Crumb</a>
-    <a class="btn btn--primary btn--small" href="#book" tabindex="-1">Book a table</a>
-  </div>
-</div>
-
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-head">
-    <div class="container hero__grid">
-      <div class="hero__text">
-        <h1 id="hero-head">Bread out of the oven at seven</h1>
-        <p class="lead">A bakery and café on Marlow Lane, with tables until four.</p>
-        <div class="times">
-          <ul class="times__list" aria-label="Free tables today">
-            <li><a class="slot" href="#book" data-time="12:30">12:30</a></li>
-            <li><a class="slot" href="#book" data-time="13:15">13:15</a></li>
-            <li><a class="slot" href="#book" data-time="14:00">14:00</a></li>
-            <li><a class="btn btn--primary slot--book" href="#book">Book another day</a></li>
-          </ul>
-        </div>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__media" data-parallax="0.25">
+      <img src="images/kneading-1600.jpg" srcset="images/kneading-900.jpg 900w, images/kneading-1600.jpg 1600w" sizes="100vw" width="1600" height="1068" alt="A baker's hands kneading dough on a floured table" fetchpriority="high">
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__content">
+      <p class="hero__status" data-open-status>Open every day from 7:00</p>
+      <h1 class="hero__title" id="hero-title" data-split>Baked before the city wakes.</h1>
+      <p class="hero__lead reveal" style="--d: 500ms">A neighbourhood bakery and café on Marlow Lane. Sourdough, pastry and proper coffee, all made here every morning.</p>
+      <div class="hero__actions reveal" style="--d: 650ms">
+        <a class="btn btn--accent btn--lg" href="#book">Book a table</a>
+        <a class="btn btn--ghost btn--lg" href="#menu">See the menu</a>
       </div>
+    </div>
+    <a class="hero__scroll" href="#bakes" aria-label="Scroll to today's bakes"><span></span></a>
+  </section>
 
-      <figure class="board" aria-labelledby="board-head">
-        <div class="board__top">
-          <h2 id="board-head" class="board__head">Today’s bake</h2>
-          <p class="board__date">Wednesday, written up at 6:30</p>
-        </div>
-        <table class="ledger">
-          <caption class="visually-hidden">What came out of the oven this morning, and what is left</caption>
-          <thead>
-            <tr><th scope="col">Bake</th><th scope="col" class="num">Out at</th><th scope="col">Shelf</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row"><span class="ledger__n">1</span>Country sourdough</th><td class="num">6:40</td><td><span class="tag">On the shelf</span></td></tr>
-            <tr><th scope="row"><span class="ledger__n">2</span>Cardamom knots</th><td class="num">7:10</td><td><span class="tag tag--out">Sold out</span></td></tr>
-            <tr><th scope="row"><span class="ledger__n">3</span>Rye and caraway</th><td class="num">7:30</td><td><span class="tag">On the shelf</span></td></tr>
-            <tr><th scope="row"><span class="ledger__n">4</span>Morning buns</th><td class="num">8:00</td><td><span class="tag">Last six</span></td></tr>
-            <tr><th scope="row"><span class="ledger__n">5</span>Olive focaccia</th><td class="num">11:00</td><td><span class="tag tag--soon">In the oven</span></td></tr>
-          </tbody>
-        </table>
-      </figure>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Country sourdough</span><span>Cardamom knots</span><span>Almond croissants</span><span>Flat whites</span><span>Rye and caraway</span><span>Seasonal fruit tarts</span><span>Morning buns</span>
+      <span>Country sourdough</span><span>Cardamom knots</span><span>Almond croissants</span><span>Flat whites</span><span>Rye and caraway</span><span>Seasonal fruit tarts</span><span>Morning buns</span>
+    </div>
+  </div>
+
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="wrap story__grid">
+      <div class="story__text">
+        <p class="kicker reveal">Our bakery</p>
+        <h2 class="display reveal" id="story-title">Everything on the counter was made <em>here, this morning.</em></h2>
+        <p class="body-lg reveal">The first dough goes on the bench at five. By seven the bread is out, by eight the pastry, and the coffee is on before the door opens. Nothing is bought in and nothing is kept over.</p>
+        <ul class="times reveal">
+          <li><strong>7:00</strong><span>Bread out</span></li>
+          <li><strong>8:00</strong><span>Pastry out</span></li>
+          <li><strong>11:30</strong><span>Lunch begins</span></li>
+        </ul>
+      </div>
+      <div class="story__photos">
+        <figure class="story__photo story__photo--a reveal" data-parallax="-0.06">
+          <img src="images/croissant-900.jpg" srcset="images/croissant-900.jpg 900w, images/croissant-1600.jpg 1600w" sizes="(min-width: 64rem) 30vw, 70vw" width="900" height="678" loading="lazy" alt="An almond croissant dusted with sugar on a café table">
+        </figure>
+        <figure class="story__photo story__photo--b reveal" style="--d: 150ms" data-parallax="0.08">
+          <img src="images/latte-900.jpg" srcset="images/latte-900.jpg 900w, images/latte-1600.jpg 1600w" sizes="(min-width: 64rem) 22vw, 50vw" width="900" height="506" loading="lazy" alt="A latte with a rosetta poured in the foam">
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section class="making" aria-label="The bench at six in the morning">
-    <figure class="photo photo--wide" data-slot="making" data-alt="Hands kneading dough on a floured board">
-      <img src="images/kneading-bread-by-hand-1280.jpg"
-           srcset="images/kneading-bread-by-hand-960.jpg 960w, images/kneading-bread-by-hand-1280.jpg 1280w"
-           sizes="100vw" width="4291" height="3715" loading="lazy"
-           alt="Hands kneading a ball of dough on a floured pine board beside a bench scraper" style="object-position: 40% 40%">
-    </figure>
-    <div class="container">
-      <p class="caption">The first dough goes on the bench at five. Everything on the board is made here, that morning.</p>
-    </div>
-  </section>
-
-  <section class="visit fibre" id="visit" aria-labelledby="visit-head">
-    <div class="container visit__grid">
-      <div class="visit__intro">
-        <h2 id="visit-head">Behind the market hall</h2>
-        <p class="lead">14 Marlow Lane. The door with the bread rack in the window.</p>
-      </div>
-      <dl class="rows">
-        <div class="rows__row"><dt>Monday to Friday</dt><dd class="num">7:00 to 16:00</dd></div>
-        <div class="rows__row"><dt>Saturday</dt><dd class="num">8:00 to 17:00</dd></div>
-        <div class="rows__row"><dt>Sunday</dt><dd class="num">8:00 to 14:00</dd></div>
-        <div class="rows__row"><dt>Tables</dt><dd>22 inside, 6 on the lane in summer</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="menu" id="menu" aria-labelledby="menu-head">
-    <div class="container">
-      <div class="head-split">
-        <h2 id="menu-head">Breakfast until half eleven</h2>
-        <p class="lead">Then lunch, and bread by the loaf all day.</p>
-      </div>
-
-      <div class="switch" data-switch>
-        <div class="tabs" role="tablist" aria-label="Menu">
-          <button type="button" role="tab" id="t-breakfast" aria-controls="p-breakfast" aria-selected="true">Breakfast</button>
-          <button type="button" role="tab" id="t-lunch" aria-controls="p-lunch" aria-selected="false" tabindex="-1">Lunch</button>
-          <button type="button" role="tab" id="t-loaves" aria-controls="p-loaves" aria-selected="false" tabindex="-1">Loaves</button>
+  <section class="bakes" id="bakes" aria-labelledby="bakes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker reveal">Out of the oven today</p>
+          <h2 class="display reveal" id="bakes-title">Today’s bakes</h2>
         </div>
+        <p class="body-lg reveal">Written up every morning. When it’s gone, it’s gone until tomorrow.</p>
+      </div>
+      <ul class="bake-grid">
+        <li class="bake reveal">
+          <div class="bake__img"><img src="images/buns-900.jpg" width="900" height="619" loading="lazy" alt="A bowl of twisted cardamom buns"></div>
+          <div class="bake__body"><h3>Cardamom knots</h3><p>Out at 7:10</p><span class="pill pill--out">Sold out</span></div>
+        </li>
+        <li class="bake reveal" style="--d: 100ms">
+          <div class="bake__img"><img src="images/croissant-900.jpg" width="900" height="678" loading="lazy" alt="An almond croissant on a plate"></div>
+          <div class="bake__body"><h3>Almond croissant</h3><p>Out at 8:00</p><span class="pill">Last six</span></div>
+        </li>
+        <li class="bake reveal" style="--d: 200ms">
+          <div class="bake__img"><img src="images/tart-900.jpg" width="900" height="471" loading="lazy" alt="A tart covered in halved green grapes"></div>
+          <div class="bake__body"><h3>Grape and custard tart</h3><p>Out at 9:30</p><span class="pill pill--in">On the counter</span></div>
+        </li>
+        <li class="bake reveal" style="--d: 300ms">
+          <div class="bake__img"><img src="images/apple-cake-900.jpg" width="900" height="600" loading="lazy" alt="A slice of apple cake with vanilla ice cream"></div>
+          <div class="bake__body"><h3>Apple cake</h3><p>Out at 11:00</p><span class="pill pill--soon">In the oven</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
 
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="wrap menu__grid">
+      <div class="menu__photo reveal" aria-hidden="true">
+        <img class="is-on" data-menu-photo="breakfast" src="images/window-table-900.jpg" srcset="images/window-table-900.jpg 900w, images/window-table-1600.jpg 1600w" sizes="(min-width: 64rem) 40vw, 100vw" width="900" height="1020" loading="lazy" alt="">
+        <img data-menu-photo="lunch" src="images/apple-cake-900.jpg" srcset="images/apple-cake-900.jpg 900w, images/apple-cake-1600.jpg 1600w" sizes="(min-width: 64rem) 40vw, 100vw" width="900" height="600" loading="lazy" alt="">
+        <img data-menu-photo="coffee" src="images/espresso-900.jpg" srcset="images/espresso-900.jpg 900w, images/espresso-1600.jpg 1600w" sizes="(min-width: 64rem) 40vw, 100vw" width="900" height="1348" loading="lazy" alt="">
+      </div>
+      <div class="menu__list">
+        <p class="kicker reveal">The menu</p>
+        <h2 class="display reveal" id="menu-title">Breakfast till 11:30, <em>lunch till close.</em></h2>
+        <div class="tabs reveal" role="tablist" aria-label="Menu" data-tabs>
+          <button type="button" role="tab" id="t-breakfast" aria-controls="p-breakfast" aria-selected="true" data-key="breakfast">Breakfast</button>
+          <button type="button" role="tab" id="t-lunch" aria-controls="p-lunch" aria-selected="false" tabindex="-1" data-key="lunch">Lunch</button>
+          <button type="button" role="tab" id="t-coffee" aria-controls="p-coffee" aria-selected="false" tabindex="-1" data-key="coffee">Coffee</button>
+          <span class="tabs__ink" aria-hidden="true"></span>
+        </div>
         <div class="panel" role="tabpanel" id="p-breakfast" aria-labelledby="t-breakfast">
           <ul class="dishes">
-            <li><span class="dish">Sourdough toast, cultured butter, marmalade</span><span class="price num">£4.50</span></li>
-            <li><span class="dish">Soft eggs on rye, chives, brown butter</span><span class="price num">£8.00</span></li>
-            <li><span class="dish">Porridge with poached quince and toasted oats</span><span class="price num">£6.50</span></li>
-            <li><span class="dish">Morning bun, orange and cinnamon</span><span class="price num">£3.80</span></li>
-            <li><span class="dish">Filter coffee, refilled once</span><span class="price num">£3.00</span></li>
+            <li><span class="dish">Sourdough toast<small>Cultured butter, house marmalade</small></span><span class="price">£4.50</span></li>
+            <li><span class="dish">Soft eggs on rye<small>Chives, brown butter</small></span><span class="price">£8.00</span></li>
+            <li><span class="dish">Quince porridge<small>Poached quince, toasted oats</small></span><span class="price">£6.50</span></li>
+            <li><span class="dish">Almond croissant<small>Baked at eight</small></span><span class="price">£3.80</span></li>
           </ul>
         </div>
         <div class="panel" role="tabpanel" id="p-lunch" aria-labelledby="t-lunch" hidden>
           <ul class="dishes">
-            <li><span class="dish">Leek and potato soup, a heel of the country loaf</span><span class="price num">£7.50</span></li>
-            <li><span class="dish">Focaccia, roast squash, whipped feta, chilli</span><span class="price num">£9.50</span></li>
-            <li><span class="dish">Ham hock, mustard and pickles on rye</span><span class="price num">£10.00</span></li>
-            <li><span class="dish">Winter salad, lentils, beetroot, walnuts</span><span class="price num">£9.00</span></li>
-            <li><span class="dish">A slice of the day’s tart</span><span class="price num">£4.50</span></li>
+            <li><span class="dish">Leek and potato soup<small>A heel of the country loaf</small></span><span class="price">£7.50</span></li>
+            <li><span class="dish">Squash focaccia<small>Whipped feta, chilli honey</small></span><span class="price">£9.50</span></li>
+            <li><span class="dish">Ham hock on rye<small>Mustard, quick pickles</small></span><span class="price">£10.00</span></li>
+            <li><span class="dish">Apple cake<small>Vanilla ice cream</small></span><span class="price">£5.00</span></li>
           </ul>
         </div>
-        <div class="panel" role="tabpanel" id="p-loaves" aria-labelledby="t-loaves" hidden>
+        <div class="panel" role="tabpanel" id="p-coffee" aria-labelledby="t-coffee" hidden>
           <ul class="dishes">
-            <li><span class="dish">Country sourdough, 900 g</span><span class="price num">£5.20</span></li>
-            <li><span class="dish">Rye and caraway, 750 g</span><span class="price num">£4.80</span></li>
-            <li><span class="dish">Olive focaccia, a half tray</span><span class="price num">£6.00</span></li>
-            <li><span class="dish">Seeded wholemeal tin</span><span class="price num">£4.60</span></li>
+            <li><span class="dish">Espresso<small>Single origin, changes monthly</small></span><span class="price">£2.60</span></li>
+            <li><span class="dish">Flat white<small>Whole or oat</small></span><span class="price">£3.40</span></li>
+            <li><span class="dish">Filter<small>Refilled once</small></span><span class="price">£3.00</span></li>
+            <li><span class="dish">Matcha latte<small>Ceremonial grade</small></span><span class="price">£3.90</span></li>
           </ul>
         </div>
+        <p class="note">Concept menu: the dishes and prices are examples.</p>
       </div>
-      <p class="note">Concept menu: dishes and prices are examples.</p>
     </div>
   </section>
 
-  <section class="book band--pigment" id="book" aria-labelledby="book-head">
-    <div class="container book__grid">
-      <form class="booking" data-endpoint="" novalidate aria-labelledby="book-head">
-        <h2 id="book-head">Hold a table</h2>
+  <section class="gallery" aria-labelledby="gallery-title">
+    <div class="wrap section-head">
+      <div>
+        <p class="kicker reveal">Inside</p>
+        <h2 class="display reveal" id="gallery-title">A slow room for <em>a quick coffee.</em></h2>
+      </div>
+      <p class="body-lg reveal">Twenty-two seats inside, six on the lane in summer, and a window bench for the newspaper.</p>
+    </div>
+    <div class="strip" tabindex="0" aria-label="Photographs of the café, scroll sideways" data-strip>
+      <figure><img src="images/interior-900.jpg" width="900" height="607" loading="lazy" alt="A vaulted café ceiling with globe lamps"></figure>
+      <figure><img src="images/espresso-900.jpg" width="900" height="1348" loading="lazy" alt="Espresso pouring from a chrome machine into two glasses"></figure>
+      <figure><img src="images/beans-900.jpg" width="900" height="600" loading="lazy" alt="Brass scoops on a wall of coffee bean bins"></figure>
+      <figure><img src="images/window-table-900.jpg" width="900" height="1020" loading="lazy" alt="A breakfast table set by a tall window"></figure>
+      <figure><img src="images/latte-900.jpg" width="900" height="506" loading="lazy" alt="A latte with a rosetta on a wooden table"></figure>
+    </div>
+  </section>
 
-        <fieldset class="seg">
-          <legend>How many</legend>
-          <div class="seg__cells">
-            <input type="radio" name="party" id="p1" value="1"><label for="p1">1</label>
-            <input type="radio" name="party" id="p2" value="2" checked><label for="p2">2</label>
-            <input type="radio" name="party" id="p3" value="3"><label for="p3">3</label>
-            <input type="radio" name="party" id="p4" value="4"><label for="p4">4</label>
-            <input type="radio" name="party" id="p5" value="5"><label for="p5">5+</label>
+  <section class="visit" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit__grid">
+      <div>
+        <p class="kicker reveal">Visit</p>
+        <h2 class="display reveal" id="visit-title">14 Marlow Lane, <em>behind the market hall.</em></h2>
+        <p class="body-lg reveal">Look for the bread rack in the window. Step-free entrance, dogs welcome at the window tables.</p>
+        <table class="hours reveal" data-hours>
+          <caption class="visually-hidden">Opening hours</caption>
+          <tbody>
+            <tr data-days="1,2,3,4,5"><th scope="row">Monday to Friday</th><td>7:00 to 16:00</td></tr>
+            <tr data-days="6"><th scope="row">Saturday</th><td>8:00 to 17:00</td></tr>
+            <tr data-days="0"><th scope="row">Sunday</th><td>8:00 to 14:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="map reveal" aria-label="Street map: Quill and Crumb sits on Marlow Lane, just behind the market hall">
+        <svg viewBox="0 0 520 420" role="img" aria-hidden="true">
+          <rect width="520" height="420" rx="24" fill="var(--cream-2)"/>
+          <g stroke="var(--line)" stroke-width="18" stroke-linecap="round" fill="none">
+            <path d="M-20 120 H560"/><path d="M-20 300 C120 280 260 330 560 290"/><path d="M150 -20 V440"/><path d="M380 -20 C360 120 400 260 370 440"/>
+          </g>
+          <g stroke="var(--cream)" stroke-width="2" stroke-dasharray="8 10" fill="none">
+            <path d="M-20 120 H560"/><path d="M150 -20 V440"/>
+          </g>
+          <rect x="190" y="150" width="150" height="100" rx="10" fill="var(--crust-soft)"/>
+          <text x="265" y="206" text-anchor="middle" fill="var(--ink-2)" font-size="15" font-family="DM Sans, sans-serif">Market hall</text>
+          <text x="40" y="105" fill="var(--ink-3)" font-size="14" font-family="DM Sans, sans-serif">Marlow Lane</text>
+          <text x="164" y="400" fill="var(--ink-3)" font-size="14" font-family="DM Sans, sans-serif">Station Road</text>
+          <g class="map__pin"><circle cx="265" cy="120" r="30" fill="var(--crust)" opacity=".18"/><path d="M265 76c-14 0-24 10-24 23 0 17 24 37 24 37s24-20 24-37c0-13-10-23-24-23Z" fill="var(--crust)"/><circle cx="265" cy="99" r="8" fill="var(--cream)"/></g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div class="wrap book__grid">
+      <div class="book__intro">
+        <p class="kicker kicker--light reveal">Reservations</p>
+        <h2 class="display reveal" id="book-title">Save yourself <em>a seat.</em></h2>
+        <p class="body-lg reveal">Walk-ins are always welcome. For four or more, or a weekend morning, booking is wise.</p>
+        <figure class="book__photo reveal" data-parallax="-0.05"><img src="images/buns-900.jpg" width="900" height="619" loading="lazy" alt="Cardamom buns on a checked cloth"></figure>
+      </div>
+
+      <form class="booking reveal" data-booking novalidate>
+        <fieldset class="choice">
+          <legend>Guests</legend>
+          <div class="chips">
+            <input type="radio" name="party" id="g1" value="1"><label for="g1">1</label>
+            <input type="radio" name="party" id="g2" value="2" checked><label for="g2">2</label>
+            <input type="radio" name="party" id="g3" value="3"><label for="g3">3</label>
+            <input type="radio" name="party" id="g4" value="4"><label for="g4">4</label>
+            <input type="radio" name="party" id="g5" value="5"><label for="g5">5+</label>
           </div>
         </fieldset>
-
-        <fieldset class="seg">
-          <legend>Which day</legend>
-          <div class="seg__cells">
+        <fieldset class="choice">
+          <legend>Day</legend>
+          <div class="chips chips--days" data-days>
             <input type="radio" name="day" id="d0" value="Today" checked><label for="d0">Today</label>
             <input type="radio" name="day" id="d1" value="Tomorrow"><label for="d1">Tomorrow</label>
-            <input type="radio" name="day" id="d2" value="Friday"><label for="d2">Friday</label>
-            <input type="radio" name="day" id="d3" value="Saturday"><label for="d3">Saturday</label>
           </div>
         </fieldset>
-
-        <fieldset class="seg">
-          <legend>What time</legend>
-          <div class="seg__cells">
+        <fieldset class="choice">
+          <legend>Time</legend>
+          <div class="chips">
             <input type="radio" name="time" id="h1" value="9:00"><label for="h1">9:00</label>
             <input type="radio" name="time" id="h2" value="10:30"><label for="h2">10:30</label>
             <input type="radio" name="time" id="h3" value="12:30" checked><label for="h3">12:30</label>
-            <input type="radio" name="time" id="h4" value="13:15"><label for="h4">13:15</label>
-            <input type="radio" name="time" id="h5" value="14:00"><label for="h5">14:00</label>
+            <input type="radio" name="time" id="h4" value="13:30"><label for="h4">13:30</label>
+            <input type="radio" name="time" id="h5" value="14:30"><label for="h5">14:30</label>
           </div>
         </fieldset>
-
         <div class="fields">
-          <div class="field">
-            <label for="b-name">Your name</label>
-            <input id="b-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="b-email">Email, for the confirmation</label>
-            <input id="b-email" name="email" type="email" autocomplete="email" required>
-          </div>
+          <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
         </div>
-
         <div class="booking__foot">
-          <p class="booking__summary" data-summary aria-live="polite">A table for 2, today at 12:30.</p>
-          <button class="btn btn--paper" type="submit">Hold this table</button>
+          <p class="booking__summary" data-summary aria-live="polite">Table for 2, today at 12:30</p>
+          <button class="btn btn--accent btn--lg" type="submit">Book this table</button>
         </div>
-        <p class="booking__help" id="booking-help" aria-live="polite"></p>
+        <p class="booking__error" data-error aria-live="assertive"></p>
+        <div class="ticket" data-ticket hidden tabindex="-1">
+          <p class="ticket__title">Your table is held</p>
+          <p class="ticket__line" data-ticket-line></p>
+          <p class="ticket__note">This is a demo on a concept site, so no booking was made and no email was sent.</p>
+          <button class="btn btn--ghost-dark" type="button" data-ticket-close>Book another</button>
+        </div>
       </form>
-
-      <figure class="photo photo--tall" data-slot="close" data-alt="Cardamom buns in a bowl">
-        <img src="images/cardamom-buns-1280.jpg"
-             srcset="images/cardamom-buns-960.jpg 960w, images/cardamom-buns-1280.jpg 1280w"
-             sizes="(min-width: 60rem) 40vw, 100vw" width="4124" height="2840" loading="lazy"
-             alt="Twisted cardamom buns in a bowl on a red and white checked cloth" style="object-position: 55% 45%">
-      </figure>
     </div>
   </section>
 
 </main>
 
-<footer class="mast">
-  <div class="container">
-    <p class="mast__mark">Quill &amp; Crumb</p>
-    <div class="mast__cols">
-      <p>14 Marlow Lane, behind the market hall.<br>Open every day, tables until four.</p>
-      <nav aria-label="Footer">
-        <ul>
-          <li><a href="#menu">Menu</a></li>
-          <li><a href="#visit">Hours</a></li>
-          <li><a href="#book">Book a table</a></li>
-        </ul>
-      </nav>
-      <p>Concept project by <a href="https://emphaino.com">Emphaino</a>. Quill &amp; Crumb is invented: there is no café, and no booking is made.</p>
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__mark" aria-hidden="true">Quill &amp; Crumb</p>
+    <div class="footer__cols">
+      <div><h2>Find us</h2><p>14 Marlow Lane<br>Behind the market hall</p></div>
+      <div><h2>Open</h2><p>Mon to Fri 7:00 to 16:00<br>Sat 8:00 to 17:00<br>Sun 8:00 to 14:00</p></div>
+      <div><h2>Explore</h2><p><a href="#menu">Menu</a><br><a href="#bakes">Today’s bakes</a><br><a href="#book">Book a table</a></p></div>
     </div>
-    <p class="mast__credits">Photographs: <a href="https://commons.wikimedia.org/wiki/File:Kneading_bread_by_hand.jpg">Anna.Massini</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Cardamom_buns.jpg">W.carter</a> (CC0), Wikimedia Commons.</p>
+    <div class="footer__legal">
+      <p>Concept project by <a href="https://emphaino.com">Emphaino</a>. Quill &amp; Crumb is invented: there is no café, and no booking is made.</p>
+      <p class="credits">Photographs (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg">Shixart1985</a> CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Workshop_Coffee_Lab_2025-06-27.jpg">Andy Li</a> CC0; <a href="https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg">Irvan Ary Maulana</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Cardamom_buns.jpg">W.carter</a> CC0; <a href="https://commons.wikimedia.org/wiki/File:Tokio_Obsttorte_Modell-20091020-RM-101223.jpg">Ermell</a> CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg">W.carter</a> CC0; <a href="https://commons.wikimedia.org/wiki/File:Breakfast_in_%C3%8Ele_d%27Orl%C3%A9ans_072.jpg">Wilfredor</a> CC0; <a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">Shixart1985</a> CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Vault_Caf%C3%A9_Central_Vienna_Wien.jpg">Jebulon</a> CC0; <a href="https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Privatr%C3%B6sterei_Schr%C3%B6er_--_2018_--_0553.jpg">Dietmar Rabich</a> CC BY-SA 4.0.</p>
+    </div>
   </div>
 </footer>
 
 <script src="script.js"></script>
-<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
