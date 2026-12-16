@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Feature Stack",
+  "theme": "vellum",
+  "axes": "light/blackletter/cool",
+  "hero": "Index",
+  "nav": "banner over a retracting bar",
+  "footer": "mast",
+  "imagery": "photographs",
+  "photos": [
+   "Kneading_bread_by_hand.jpg",
+   "Cardamom_buns.jpg"
+  ],
+  "entry": "cafe/index.html",
+  "fingerprint": "b4e16f",
+  "sections": [
+   "hero-index",
+   "photo-fullbleed",
+   "rows",
+   "switcher",
+   "form-on-field"
+  ],
+  "signature": "today's bake board",
+  "waived": [
+   "85"
+  ],
+  "prompt": "neighbourhood café and bakery, book a table",
+  "date": "2026-12-16",
+  "mode": "build"
+ }
+]

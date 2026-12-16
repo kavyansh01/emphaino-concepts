@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import { reply } from './assistant.js';
+
+// urgent words always go to a person, even mid-booking
+assert.ok(reply('my tooth is in pain').urgent);
+assert.ok(reply('bad swelling', { step: 'name', enquiry: {} }).urgent);
+
+// admin answers
+assert.match(reply('what are your opening hours?').messages[0], /Monday to Friday/);
+assert.match(reply('is there parking').messages[0], /parking/);
+
+// full booking flow ends in a card
+let r = reply('I want to book a check-up');
+assert.equal(r.state.step, 'reason');
+r = reply('Check-up', r.state);
+r = reply('Weekday morning', r.state);
+r = reply('Asha Rao', r.state);
+assert.match(r.messages[0], /Asha/);
+const short = reply('123', r.state);
+assert.equal(short.state.step, 'phone');
+r = reply('07700 900123', r.state);
+assert.deepEqual(r.card, { reason: 'Check-up', when: 'Weekday morning', name: 'Asha Rao', phone: '07700 900123' });
+
+// unknown falls back to reception
+assert.match(reply('do you sell toothbrushes in blue').messages[0], /reception/);
+console.log('assistant: all checks pass');
