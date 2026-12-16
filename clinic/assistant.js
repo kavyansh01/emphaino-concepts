@@ -1,7 +1,7 @@
 // Scripted clinic assistant: admin questions only, never clinical advice.
 // shortcut: keyword matching over a small knowledge base, swap reply() for a real LLM call on a client build.
 
-export const CLINIC = {
+const CLINIC = {
   name: 'Ferngate Dental',
   phone: '0117 496 0371',
   hours: 'Monday to Friday 8:00 to 18:00, Saturday 9:00 to 13:00. Closed Sunday.',
@@ -25,14 +25,14 @@ const TOPICS = [
     say: () => null },
 ];
 
-export const REASONS = ['Check-up', 'Hygienist clean', 'Whitening consultation', 'Something else'];
-export const WHEN = ['Weekday morning', 'Weekday afternoon', 'Saturday morning', 'Whenever is soonest'];
+const REASONS = ['Check-up', 'Hygienist clean', 'Whitening consultation', 'Something else'];
+const WHEN = ['Weekday morning', 'Weekday afternoon', 'Saturday morning', 'Whenever is soonest'];
 
 /**
  * Pure reply function so it can be tested: (text, state) -> { messages, state, card }
  * state.step: 'idle' | 'reason' | 'when' | 'name' | 'phone' | 'done'
  */
-export function reply(text, state = { step: 'idle', enquiry: {} }) {
+function reply(text, state = { step: 'idle', enquiry: {} }) {
   const t = String(text || '').trim();
   const s = { step: state.step, enquiry: { ...state.enquiry } };
 
@@ -72,3 +72,5 @@ export function reply(text, state = { step: 'idle', enquiry: {} }) {
     `I can't answer that one, but reception can: call ${CLINIC.phone}. I can help with hours, prices, directions and booking.`,
   ] };
 }
+
+globalThis.FerngateAssistant = { reply, CLINIC, REASONS, WHEN };

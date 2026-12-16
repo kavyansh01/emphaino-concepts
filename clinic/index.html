@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferngate Dental, ask us anything (concept)</title>
+<meta name="description" content="A concept by Emphaino: a dental clinic's website assistant that answers patients' questions at any hour and hands reception a clean appointment request.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=Instrument+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="wordmark" href="#top">Ferngate Dental</a>
+    <a class="ask-pill" href="#chat-input" data-focus-chat>Ask a question <kbd>/</kbd></a>
+    <a class="btn btn--primary" href="#chat-input" data-start-booking>Book</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-head">
+    <div class="light" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-head">Ask us anything, any hour</h1>
+        <p class="lead">It answers questions and finds you a time. Reception confirms by nine.</p>
+      </div>
+
+      <div class="chat" aria-labelledby="chat-title">
+        <div class="chat__top">
+          <span class="chat__title" id="chat-title">Ferngate assistant</span>
+          <span class="chat__status">Concept by Emphaino, scripted demo</span>
+        </div>
+        <ol class="chat__log" data-log aria-live="polite" aria-label="Conversation">
+          <li class="msg msg--bot">Hello. I can help with opening hours, prices, directions and booking an appointment.</li>
+          <li class="msg msg--me">is there parking? coming by car on saturday</li>
+          <li class="msg msg--bot">Yes, four spaces behind the building on 3 Ferngate Road. On Saturday we’re open 9:00 to 13:00.</li>
+        </ol>
+        <div class="chips" data-chips role="group" aria-label="Suggested replies">
+          <button type="button" class="chip">Book an appointment</button>
+          <button type="button" class="chip">Opening hours</button>
+          <button type="button" class="chip">How much is a check-up?</button>
+        </div>
+        <form class="chat__form" data-chat-form>
+          <label class="visually-hidden" for="chat-input">Your message</label>
+          <input id="chat-input" name="message" type="text" autocomplete="off" placeholder="Type a question" maxlength="300">
+          <button class="btn btn--primary" type="submit">Send</button>
+        </form>
+        <noscript><p class="chat__noscript">The assistant needs JavaScript. Call us on 0117 496 0371.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="handles" aria-labelledby="handles-head">
+    <div class="container">
+      <div class="head-split">
+        <h2 id="handles-head">Three things it does well</h2>
+        <p class="lead">Everything else goes to a person.</p>
+      </div>
+      <div class="switch" data-switch>
+        <div class="tabs" role="tablist" aria-label="What the assistant handles">
+          <button type="button" role="tab" id="t-q" aria-controls="p-q" aria-selected="true">Questions at night</button>
+          <button type="button" role="tab" id="t-b" aria-controls="p-b" aria-selected="false" tabindex="-1">A time that suits</button>
+          <button type="button" role="tab" id="t-u" aria-controls="p-u" aria-selected="false" tabindex="-1">Anything urgent</button>
+        </div>
+        <div class="panel plastic plastic--thu" role="tabpanel" id="p-q" aria-labelledby="t-q">
+          <div class="screen">
+            <p class="screen__time"><span class="mono">23:14</span></p>
+            <p class="msg msg--me">Do you open on Saturdays?</p>
+            <p class="msg msg--bot">Yes, 9:00 to 13:00. Closed Sunday.</p>
+          </div>
+          <p class="panel__line">Answers the questions reception hears forty times a week, even after the phones close.</p>
+        </div>
+        <div class="panel plastic plastic--fri" role="tabpanel" id="p-b" aria-labelledby="t-b" hidden>
+          <div class="screen">
+            <p class="screen__time"><span class="mono">07:52</span></p>
+            <p class="msg msg--bot">When suits you best?</p>
+            <p class="msg msg--me">Saturday morning</p>
+          </div>
+          <p class="panel__line">Asks the four things reception needs, in plain words, and nothing more.</p>
+        </div>
+        <div class="panel plastic plastic--sat" role="tabpanel" id="p-u" aria-labelledby="t-u" hidden>
+          <div class="screen">
+            <p class="screen__time"><span class="mono">21:40</span></p>
+            <p class="msg msg--me">my tooth is really painful</p>
+            <p class="msg msg--bot">That needs a person. Please call 0117 496 0371, or NHS 111 out of hours.</p>
+          </div>
+          <p class="panel__line">Never gives dental advice. Pain, swelling or bleeding always gets a phone number.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="before-after" aria-labelledby="ba-head">
+    <div class="container">
+      <h2 id="ba-head">From a late message to a tidy note</h2>
+      <div class="ba__grid">
+        <figure class="ba__before">
+          <blockquote>hi is it possible to come in for a clean sometime, mornings better, sat ok too, its asha, number is 07700 900123 thanks</blockquote>
+          <figcaption>What a patient types at 23:00</figcaption>
+        </figure>
+        <figure class="label" aria-label="Appointment request for reception">
+          <div class="label__body">
+            <p class="label__row"><span>For</span><span>Hygienist clean</span></p>
+            <p class="label__row"><span>When</span><span>Sat or weekday am</span></p>
+            <p class="label__row"><span>Name</span><span>Asha</span></p>
+            <p class="label__row"><span>Call</span><span>07700 900123</span></p>
+          </div>
+          <p class="stamp">Ready 08:00<br>for reception</p>
+          <figcaption>What reception reads at eight</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="limits" aria-labelledby="limits-head">
+    <div class="container limits__grid">
+      <h2 id="limits-head">What it never does</h2>
+      <ul class="rows">
+        <li><strong>Diagnose</strong><span>It answers admin questions only.</span></li>
+        <li><strong>Book on its own</strong><span>Reception confirms every time.</span></li>
+        <li><strong>Keep your details</strong><span>The request goes to the clinic, nowhere else.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-head">
+    <div class="container close__grid">
+      <div>
+        <h2 id="close-head">Tonight’s requests, ready by eight</h2>
+        <p class="lead">Try it: ask about parking, or book a clean.</p>
+        <a class="btn btn--primary close__btn" href="#chat-input" data-focus-chat>Ask the assistant</a>
+      </div>
+      <div class="inbox plastic plastic--wed">
+        <p class="inbox__head">Reception, Thursday morning</p>
+        <ul class="inbox__list">
+          <li><span class="mono">22:07</span><span>Check-up, weekday pm</span><span class="tag">New patient</span></li>
+          <li><span class="mono">23:14</span><span>Hygienist clean, Sat am</span><span class="tag">Returning</span></li>
+          <li><span class="mono">06:31</span><span>Move Tuesday’s visit</span><span class="tag">Change</span></li>
+        </ul>
+        <p class="inbox__note">Sample requests, invented for this concept.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="letter">
+  <div class="container letter__inner">
+    <p class="letter__body">Anything it can’t answer, we can.</p>
+    <p class="letter__sign">Reception, Ferngate Dental<br>3 Ferngate Road<br><span class="mono">0117 496 0371</span>, weekdays 8:00 to 18:00, Saturday 9:00 to 13:00</p>
+    <p class="letter__meta">Concept project by <a href="https://emphaino.com">Emphaino</a>. Ferngate Dental is invented; the phone numbers are reserved drama numbers and no message leaves this page.</p>
+  </div>
+</footer>
+
+<script src="assistant.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

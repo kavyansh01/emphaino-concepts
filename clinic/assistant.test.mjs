@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { reply } from './assistant.js';
+await import('./assistant.js');
+const { reply } = globalThis.FerngateAssistant;
 
 // urgent words always go to a person, even mid-booking
 assert.ok(reply('my tooth is in pain').urgent);
