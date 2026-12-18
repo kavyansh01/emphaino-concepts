@@ -398,3 +398,22 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
   .steps__guide span { transform: none; }
 }
 .fig:nth-child(2) strong { font-size: 1.15rem; line-height: 1.3; }
+
+/* Emphaino band: the studio's own call to action, in Emphaino's colours so it never reads as part of the invented business */
+:root { --emp-navy: #0A1128; --emp-lime: #DDF344; --emp-cream: #F6F3EC; --emp-cream-soft: rgba(246, 243, 236, 0.78); }
+.emp-band { background: var(--emp-navy); color: var(--emp-cream); }
+.emp-band__inner { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; width: 100%; max-width: calc(1280px + 2 * clamp(20px, 5vw, 64px)); margin: 0 auto; padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 64px); }
+.emp-band__text { flex: 1 1 420px; min-width: 0; }
+.emp-band__from { margin: 0 0 10px; font-size: 0.95rem; font-weight: 600; color: var(--emp-lime); }
+.emp-band__title { margin: 0; font-family: inherit; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; color: var(--emp-cream); overflow-wrap: break-word; }
+.emp-band__lead { margin: 14px 0 0; max-width: 56ch; font-size: 1.05rem; line-height: 1.6; color: var(--emp-cream-soft); }
+.emp-band__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.emp-band__btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 2px solid var(--emp-cream); border-radius: 999px; background: var(--emp-lime); color: var(--emp-navy); font-weight: 700; font-size: 1.05rem; text-decoration: none; box-shadow: 4px 4px 0 var(--emp-cream); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.emp-band__link { color: var(--emp-cream); font-weight: 600; text-underline-offset: 4px; text-decoration-color: rgba(246, 243, 236, 0.4); }
+.emp-band__btn:focus-visible, .emp-band__link:focus-visible { outline: 3px solid var(--emp-lime); outline-offset: 4px; }
+@media (hover: hover) {
+  .emp-band__btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--emp-cream); }
+  .emp-band__link:hover { text-decoration-color: var(--emp-lime); }
+}
+@media (max-width: 40rem) { .emp-band__actions, .emp-band__btn { width: 100%; } .emp-band__btn { justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .emp-band__btn { transition: none; } }
