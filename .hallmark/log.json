@@ -1,5 +1,43 @@
 [
  {
+  "shape": "Narrative Workflow",
+  "theme": "studio",
+  "axes": "light/roman-serif/warm",
+  "hero": "Poster",
+  "nav": "masthead",
+  "footer": "statement",
+  "imagery": "photographs",
+  "photos": [
+   "120_E_8th_St_Los_Angeles_(Unsplash).jpg",
+   "Desks_and_cubicles_(Unsplash).jpg",
+   "Casual_Meeting_Room_(Unsplash).jpg",
+   "Desks_in_an_open_office_space_(Unsplash).jpg",
+   "Moments_In_Between_Work_(Unsplash).jpg",
+   "Atrium_Rookery_Building_Chicago_(52901360669).jpg"
+  ],
+  "entry": "workplace/index.html",
+  "fingerprint": "fbdfe8",
+  "sections": [
+   "hero-poster",
+   "process-steps",
+   "scope-tool",
+   "index-that-opens",
+   "services-set",
+   "studio",
+   "brief-form"
+  ],
+  "signature": "office scoping sheet with a live floor plan",
+  "waived": [
+   "24b",
+   "44c",
+   "39b",
+   "38iii"
+  ],
+  "prompt": "workplace design and fit-out consultancy, Chicago, scope your office",
+  "mode": "build",
+  "date": "2026-12-18"
+ },
+ {
   "shape": "app screen",
   "scope": "app",
   "theme": "custom",

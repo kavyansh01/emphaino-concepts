@@ -1,4 +1,4 @@
-// Copies the three concept projects into the Emphaino site's public/work/<name>/ folder.
+// Copies the concept projects into the Emphaino site's public/work/<name>/ folder.
 // The site serves /work/<name> without a trailing slash, so relative links in each
 // index.html are rewritten to absolute /work/<name>/... paths. Run: node publish-to-site.mjs
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ export function absolutise(html, base) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  for (const name of ['cafe', 'clinic', 'tutor']) {
+  for (const name of ['cafe', 'clinic', 'tutor', 'workplace']) {
     const out = join(site, 'public', 'work', name);
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
