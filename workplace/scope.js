@@ -19,7 +19,7 @@ export const LIMITS = { minPeople: 5, maxPeople: 300, minDays: 1, maxDays: 5 };
 
 const SQFT = { desk: 70, room: 220, booth: 30, supportPerPerson: 15, supportBase: 400 };
 const CIRCULATION = 1.35;
-const DESIGN_WEEKS = 6;
+const DESIGN_WEEKS = 8; // weeks 1 to 8 on the page: survey, test fits, design and pricing
 
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 const roundTo = (n, step) => Math.round(n / step) * step;
